@@ -122,7 +122,9 @@ Get the key ID from `gpg --list-secret-keys --keyid-format long`. It's the part 
    echo "0F34E5D27DDB67FA0D647651E44C6C1F3DEA82D0:6:" | gpg --import-ownertrust
    ```
 
-   **(you)** `op` needs the 1Password app's CLI integration (step 8). On macOS, the terminal app also needs access to other apps' data: System Settings → Privacy & Security → App Data, then restart the terminal. Without it, `op` can't reach the app and asks for your account password instead.
+   **(you)** Before running the import on macOS, enable the 1Password app's CLI integration (step 8). The terminal app also needs access to other apps' data: System Settings → Privacy & Security → App Data, then restart the terminal. Without it, `op` can't reach the app and asks for your account password instead.
+
+   **(you)** On Linux/WSL, installing `1password-cli` alone doesn't configure or authenticate an account. If CLI access isn't configured, export your secret key from 1Password to a local file and run `gpg --import <file>` instead of the `op read` pipeline above, then run the ownertrust command. Remove the exported secret-key file after importing it.
 2. Install the agent settings. Run these together, since `cp` resets the file before the macOS line is added:
 
    ```sh
